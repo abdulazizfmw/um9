@@ -1,0 +1,368 @@
+:root {
+  --bg: #f4ede1;
+  --surface: #ffffff;
+  --ink: #2b2420;
+  --muted: #746a5e;
+  --line: #7a6a52;
+  --accent: #a8763e;
+  --danger: #b3432b;
+  --success: #3f7d5c;
+  --piece-a: #a86b34; /* عبست تمر (date pit) */
+  --piece-a-ring: #4a2c0e;
+  --piece-b: #8b9098; /* حجر (stone) */
+  --piece-b-ring: #33383d;
+  --highlight: #3f9d7d;
+  --removable: #b3432b;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171310;
+    --surface: #221d18;
+    --ink: #f2e9dc;
+    --muted: #b7ab9a;
+    --line: #a68a5c;
+    --accent: #e0a955;
+    --danger: #e2705a;
+    --success: #63c497;
+    --highlight: #63c497;
+    --removable: #e2705a;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  direction: rtl;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem 3rem;
+  gap: 1.5rem;
+}
+
+.app-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.app-subtitle {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+.button-primary,
+.button-secondary {
+  border: none;
+  border-radius: 0.7rem;
+  padding: 0.85rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #1b1208;
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+.button-primary:hover,
+.button-secondary:hover {
+  opacity: 0.88;
+}
+
+.button-primary:active,
+.button-secondary:active {
+  transform: scale(0.97);
+}
+
+.button-primary:disabled,
+.button-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 640px;
+}
+
+@media (min-width: 560px) {
+  .mode-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mode-card {
+  background: var(--surface);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2px solid transparent;
+}
+
+.mode-card:hover {
+  border-color: var(--accent);
+}
+
+.mode-icon {
+  font-size: 2.2rem;
+}
+
+.mode-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.mode-desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 520px;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.turn-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.swatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+
+.swatch.player-white {
+  background: var(--piece-a);
+}
+
+.swatch.player-black {
+  background: var(--piece-b);
+}
+
+.phase-badge {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.status-banner {
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  border-radius: 0.8rem;
+  padding: 0.7rem 1rem;
+  font-weight: 700;
+}
+
+.status-banner.info {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+}
+
+.status-banner.warn {
+  background: color-mix(in srgb, var(--removable) 18%, transparent);
+  color: var(--removable);
+}
+
+.status-banner.win {
+  background: color-mix(in srgb, var(--success) 20%, transparent);
+  color: var(--success);
+}
+
+/* Always rendered (even with no active message) so the board below never
+   jumps up/down as banners toggle on and off. */
+.status-slot {
+  width: 100%;
+  max-width: 520px;
+  min-height: 2.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-wrap {
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+}
+
+.back-link {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 0.3rem 0;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 1rem;
+}
+
+.overlay-card {
+  background: var(--surface);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  text-align: center;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.overlay-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.room-code {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  background: var(--bg);
+  border-radius: 0.6rem;
+  padding: 0.6rem 1rem;
+  border: 1px dashed var(--line);
+}
+
+.room-code-input {
+  font-size: 1.6rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  width: 100%;
+  max-width: 260px;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.difficulty-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.difficulty-chip {
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-weight: 700;
+}
+
+.difficulty-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b1208;
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
